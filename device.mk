@@ -22,6 +22,9 @@ TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 # Images
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+PRODUCT_PACKAGES += \
+    use_memfd.rc
+
 # Init
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/init/fstab.exynos850:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.exynos850 \

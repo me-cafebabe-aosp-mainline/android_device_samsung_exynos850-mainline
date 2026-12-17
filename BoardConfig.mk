@@ -24,6 +24,11 @@ TARGET_2ND_CPU_ABI2 := armeabi
 TARGET_2ND_CPU_VARIANT := generic
 
 # Boot
+# S-BOOT only boots an uncompressed kernel, which doesn't leave much room
+# in the boot partition, so the kernel is LZ4 compressed and prefixed with
+# a stub that decompresses it, see bootstub/.
+BOARD_CUSTOM_BOOTIMG := true
+BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/bootstub/bootstub.mk
 BOARD_MKBOOTIMG_ARGS := --base 0x10000000
 BOARD_MKBOOTIMG_ARGS += --dtb_offset 0x00000000
 BOARD_MKBOOTIMG_ARGS += --header_version 2
@@ -72,7 +77,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_MESA3D_GALLIUM_DRIVERS := panfrost
 
 # Kernel
-BOARD_KERNEL_IMAGE_NAME := Image
+BOARD_KERNEL_IMAGE_NAME := Image.lz4
 TARGET_KERNEL_SOURCE := kernel/samsung/mainline
 TARGET_KERNEL_CONFIG := \
     defconfig \
